@@ -1,0 +1,62 @@
+{
+  "name": "backlink-detector",
+  "version": "1.0.0",
+  "description": "Detect unauthorized external links (backlinks) in HTML content. Find links pointing to domains outside your whitelist.",
+  "keywords": [
+    "backlink",
+    "seo",
+    "link-detector",
+    "external-links",
+    "html",
+    "domain-filter",
+    "link-audit",
+    "typescript"
+  ],
+  "author": "Hayati Ali Keles <hayatialikeles@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hayatialikeles/backlink-detector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hayatialikeles/backlink-detector/issues"
+  },
+  "homepage": "https://github.com/hayatialikeles/backlink-detector#readme",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "bin": {
+    "backlink-detector": "./dist/cli.js",
+    "bld": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "npm run build && node --test test/index.test.js",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.10.0"
+  },
+  "dependencies": {}
+}
